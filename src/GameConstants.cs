@@ -4,8 +4,9 @@ using System;
 
 namespace Constants;
 
-public static class GameConstants {
-	public static string version = "1.9.2";
+public static class GameConstants
+{
+    public static string version = "1.9.2";
 
     public static int? Seed = 936864398; // can be null, null => random seed // 936864398
     public static double UpdateRate = 0f; // The rate at which .Next() is called in a cell; in miliseconds
@@ -15,10 +16,11 @@ public static class GameConstants {
 
     // The values to watch for when determining which cell to spawn
     public static int[] LifeCellRandomValues = new int[1] { 1 };
-    public static int[] FoodCellRandomValues = new int[3] { 2 , 3 , 4 };
+    public static int[] FoodCellRandomValues = new int[3] { 2, 3, 4 };
 
     // This will be used to determine the chance of cell reproduction based on their ranks
-    public static Dictionary<int, float> ReproductionPercentDictionary = new Dictionary<int, float> {
+    public static Dictionary<int, float> ReproductionPercentDictionary = new Dictionary<int, float>
+    {
         [0] = .3f,
         [1] = .15f,
         [2] = .1f,
@@ -33,19 +35,22 @@ public static class GameConstants {
     public static float ReproductionUnsignedSchedulePercent; // Gets calculated based on the sum of the previous table
 
     public static Point WindowSize = new Point(1300, 1000);
-    public static Point WorldExtents = new Point(100, 100); // number of rows and columns
+    public static Point WorldExtents = new Point(500, 500); // number of rows and columns
     public static int SidebarWidth = 300;
     public static int WorldPixelWidth = WindowSize.X - SidebarWidth;
     public static Point CellSize;
 
-    public static class RewardSetting {
+    public static class RewardSetting
+    {
         public static int Food = 10;
         public static int Death = -100;
     }
 
     // use this method to change any constants that need to be calculated in runtime 
-    public static void Initialize() {
-        if (Seed == null) {
+    public static void Initialize()
+    {
+        if (Seed == null)
+        {
             Seed = new Random().Next();
         }
 
@@ -57,7 +62,8 @@ public static class GameConstants {
         // Let's update all the entries into a value from the previous number plus the current number
         // and set the unsigned area as well
         ReproductionUnsignedSchedulePercent = 0;
-        foreach (var (index, value) in ReproductionPercentDictionary) {
+        foreach (var (index, value) in ReproductionPercentDictionary)
+        {
             ReproductionUnsignedSchedulePercent += value;
             ReproductionPercentDictionary[index] = ReproductionUnsignedSchedulePercent;
         }
