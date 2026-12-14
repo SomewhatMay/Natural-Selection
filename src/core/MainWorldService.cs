@@ -13,6 +13,7 @@ using ConstantsNamespace;
 using System.Collections.Generic;
 using Core.Schedule;
 using Other;
+using Actions;
 
 namespace Core;
 
@@ -203,6 +204,7 @@ public class MainWorld : Service {
     }
 
     public void NextDay() {
+        double dayStart = System.Environment.TickCount;
 
         ++Statistics.Day; // increment the day
 
@@ -292,6 +294,12 @@ public class MainWorld : Service {
                 }
             }
         }
+
+        double averageFF = FindNearestFood.LogBenchmarks();
+        double diffStart = System.Environment.TickCount - dayStart;
+        diffStart = Math.Floor(diffStart * 1000) / 1000;
+
+        Console.WriteLine($"Day elapsed time: {diffStart} ms | Action time:  {averageFF} ms");
     }
 
     public override void Update(GameTime gameTime) {

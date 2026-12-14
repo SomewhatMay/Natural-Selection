@@ -5,11 +5,27 @@ using Other;
 using System;
 using Interfaces;
 using Classes.GameGrid;
+using System.Collections.Generic;
 
 namespace Actions;
 
 public class FindNearestFood : IAction {
     static Grid gameGrid;
+
+    static List<double> benchmarks = new List<double>();
+
+    public static double LogBenchmarks() {
+        double average = 0;
+
+        foreach (double val in benchmarks) {
+            average += val;
+        }
+
+        average /= benchmarks.Count;
+        average = Math.Floor(average * 1000) / 1000;
+
+        return average;
+    }
 
     public FindNearestFood() { }
 
@@ -19,6 +35,8 @@ public class FindNearestFood : IAction {
 
     #nullable enable
     public int Invoke(Cell cell, int? _) {
+        double benchmark = System.Environment.TickCount;
+
         int direction = 0;
 
         bool success = Spiral(cell.Position.X, cell.Position.Y, (x, y, xOffset, yOffset) => {
@@ -42,6 +60,8 @@ public class FindNearestFood : IAction {
         // if (!success) {
         //     Console.WriteLine("Unable to find food in radius!");
         // }
+
+        benchmarks.Add(System.Environment.TickCount - benchmark);
 
         return direction;
     }
